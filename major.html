@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olympic Trí tuệ nhân tạo - VOAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Đặt font Inter làm font chữ mặc định */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* CSS tùy chỉnh cho phần Header */
+        .hero-section {
+            background-image: url('https://lh3.googleusercontent.com/sitesv/AICyYdZmeXO2eEGgtCHR1lyBzTXQD6AQOj7gnUKDUAJ-NkDwnTihR-mILe1BoRMRibtarl3CKvqvGqIv2AUwf8ROXxwCdodP7UcLVFYSScHf868XUkXZEEIbEM0hglpYXh4Kb8ibn8AHw-QjyTMWuSz0adQz4TEgULnAzigp8k6SKVD48Sas55AKsvv1C5Y=w16383');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background-image: url('https://lh3.googleusercontent.com/sitesv/AICyYdZmeXO2eEGgtCHR1lyBzTXQD6AQOj7gnUKDUAJ-NkDwnTihR-mILe1BoRMRibtarl3CKvqvGqIv2AUwf8ROXxwCdodP7UcLVFYSScHf868XUkXZEEIbEM0hglpYXh4Kb8ibn8AHw-QjyTMWuSz0adQz4TEgULnAzigp8k6SKVD48Sas55AKsvv1C5Y=w16383');
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px);
+            z-index: 1;
+        }
+        /* CSS cho menu hamburger */
+        .hamburger-icon {
+            z-index: 50; /* Cao hơn cả header */
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div id="sidebar" class="fixed top-0 left-0 w-64 h-full bg-gray-900 shadow-2xl z-40 transform transition-transform duration-300 ease-in-out -translate-x-full">
+        
+        <div class="p-6 bg-red-700 text-white font-extrabold text-xl text-center rounded-br-lg shadow-lg">
+            VOAI 2025
+        </div>
+
+        <nav class="p-4 space-y-2">
+            <button data-page-id="overview"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-white bg-red-600 hover:bg-red-500 transition duration-150">
+                Tổng Quan
+            </button>
+
+            <button data-page-id="announcement"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-white bg-red-600 hover:bg-red-500 transition duration-150">
+                Thông báo VOAI
+            </button>
+            
+            <button data-page-id="regulations"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-white bg-red-600 hover:bg-red-500 transition duration-150">
+                Quy chế - Nội quy
+            </button>
+
+            <button data-page-id="program"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-white bg-red-600 hover:bg-red-500 transition duration-150">
+                Chương trình
+            </button>
+
+            <button data-page-id="test"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-white bg-red-600 hover:bg-red-500 transition duration-150">
+                Môi trường - đề thi
+            </button>
+
+            <button data-page-id="list"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-white bg-red-600 hover:bg-red-500 transition duration-150">
+                Đăng ký - danh sách
+            </button>
+
+            <button data-page-id="results"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-gray-300 hover:bg-gray-700 transition duration-150">
+
+                Kết Quả
+            </button>
+
+            <button data-page-id="board"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-gray-300 hover:bg-gray-700 transition duration-150">
+
+                Hội đồng chuyên môn
+            </button>
+
+            <button data-page-id="contacts"
+                class="nav-link w-full text-left p-3 rounded-lg text-lg font-medium text-gray-300 hover:bg-gray-700 transition duration-150">
+
+                Lịên hệ - hotline
+            </button>
+
+        </nav>
+
+        
+        <button id="close-sidebar" class="absolute top-2 right-2 text-white p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+    </div>
+
+    <button id="open-sidebar" class="hamburger-icon fixed top-4 left-4 p-3 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    
+    <header class="hero-section flex items-center justify-center h-[40vh] transition-all duration-500">
+        <div class="relative z-10 flex flex-col items-center p-6 sm:p-8">
+            <div class="bg-white/90 p-4 sm:p-6 rounded-xl shadow-2xl shadow-black/70 border-2 border-black max-w-full">
+                <h1 id="header-title-text" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-black text-center whitespace-normal">
+                    </h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow p-6 md:p-12 lg:px-24 bg-white">
+        <div id="main-content-area" class="max-w-5xl mx-auto space-y-6 text-gray-700 leading-relaxed text-base sm:text-lg">
+            <div class="text-center py-10 text-gray-500">Đang tải nội dung...</div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    
+    
+    <script>
+        // --- LOGIC TÁI SỬ DỤNG FOOTER ---
+        function renderFooterHtml() {
+            return `
+                <footer class="bg-gray-800 text-white flex items-center justify-center min-h-[80px] p-4">
+                    <div class="text-center text-sm sm:text-base space-y-1">
+                        <p class="font-bold text-yellow-300">
+                            HỘI TIN HỌC VIỆT NAM (VIETNAM ASSOCIATON FOR INFORMATON PROCESSING - VAIP)
+                        </p>
+                        <p class="text-gray-300">
+                            Phụ trách: Ông Nguyễn Long, Trưởng BTC OLP, Chủ tịch ICPC Vietnam
+                        </p>
+                        <p class="text-xs sm:text-sm">
+                            Head office: 6th floor, 14 Tran Hung Dao Str., Hanoi, Vietnam - Tel: 84-24-38211725 - email <a href="mailto:office@vaip.vn" class="hover:underline text-blue-300">office@vaip.vn</a> - Web <a href="http://www.VAIP.vn" class="hover:underline text-blue-300">www.VAIP.vn</a> ; <a href="http://congnghevadoisong.vn/" class="hover:underline text-blue-300">http://congnghevadoisong.vn/</a>
+                        </p>
+                    </div>
+                </footer>
+            `;
+        }
+        
+        // --- LOGIC ĐIỀU HƯỚNG VÀ TẢI NỘI DUNG ---
+        
+        // Map a page ID to its corresponding file path
+        const pageMap = {
+            'overview': 'section/overview.html',
+            'announcement': 'section/announcement.html',
+            'regulations': 'section/regulations.html',
+            'program': 'section/program.html',
+            'test': 'section/test.html',
+            'list': 'section/list.html',
+            'results': 'section/results.html',
+            'board': 'section/board.html',
+            'contacts': 'section/contacts.html'
+        };
+
+        /**
+         * Tải nội dung từ file HTML ngoài và cập nhật giao diện chính.
+         * @param {string} pageId - ID của trang (ví dụ: 'overview').
+         */
+        async function loadContent(pageId) {
+            const filePath = pageMap[pageId];
+            if (!filePath) {
+                console.error(`Không tìm thấy đường dẫn file cho ID: ${pageId}`);
+                return;
+            }
+
+            const headerTitleEl = document.getElementById('header-title-text');
+            const mainContentEl = document.getElementById('main-content-area');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            if (!headerTitleEl || !mainContentEl) return;
+            
+            // Đặt nội dung tạm thời trong khi tải
+            headerTitleEl.innerHTML = 'Đang tải...';
+            mainContentEl.innerHTML = '<div class="text-center py-10 text-gray-500">Đang tải nội dung...</div>';
+
+            try {
+                // 1. Fetch nội dung từ file ngoài
+                const response = await fetch(filePath);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const htmlText = await response.text();
+
+                // 2. Tạo một DIV tạm thời để phân tích cú pháp HTML
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = htmlText;
+                
+                // 3. Tách Header Text và Main Body
+                const headerTextContent = tempDiv.querySelector('.header-text-content');
+                const mainBodyContent = tempDiv.querySelector('.main-body-content');
+
+                // 4. Cập nhật Tiêu đề lớn
+                headerTitleEl.innerHTML = headerTextContent ? headerTextContent.innerHTML : 'Trang không xác định';
+
+                // 5. Cập nhật Nội dung chính
+                mainContentEl.innerHTML = mainBodyContent ? mainBodyContent.innerHTML : '<p class="text-red-500">Nội dung trang này bị lỗi cấu trúc.</p>';
+                
+                // 6. Cập nhật trạng thái Active trên Sidebar
+                navLinks.forEach(link => {
+                    const linkPageId = link.getAttribute('data-page-id');
+                    const isActive = linkPageId === pageId;
+                    
+                    link.classList.toggle('bg-red-600', isActive);
+                    link.classList.toggle('text-white', isActive);
+                    link.classList.toggle('hover:bg-red-500', isActive);
+
+                    link.classList.toggle('bg-gray-700', !isActive);
+                    link.classList.toggle('text-gray-300', !isActive);
+                    link.classList.toggle('hover:bg-gray-700', !isActive);
+                });
+
+                // 7. Ẩn Sidebar (Collapse it after clicking a link)
+                toggleSidebar(false); 
+                
+                // 8. Cuộn lên đầu trang
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('Lỗi khi tải nội dung:', error);
+                headerTitleEl.innerHTML = 'Lỗi Tải Trang';
+                mainContentEl.innerHTML = `<div class="text-center py-10 text-red-500">Không thể tải nội dung: ${filePath}. Vui lòng kiểm tra lại tên file và đảm bảo bạn đang chạy trên một máy chủ web cục bộ (HTTP).</div>`;
+            }
+        }
+
+        /**
+         * Mở hoặc đóng Sidebar.
+         * @param {boolean} open - true để mở, false để đóng.
+         */
+        function toggleSidebar(open = true) {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) {
+                if (open) {
+                    sidebar.classList.remove('-translate-x-full');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            }
+        }
+
+        // --- KHỞI TẠO VÀ XỬ LÝ SỰ KIỆN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Chèn Footer
+            const footerContainer = document.getElementById('footer-container');
+            if (footerContainer) {
+                footerContainer.innerHTML = renderFooterHtml();
+            }
+
+            // 2. Thiết lập Sidebar Listeners
+            document.getElementById('open-sidebar')?.addEventListener('click', () => toggleSidebar(true));
+            document.getElementById('close-sidebar')?.addEventListener('click', () => toggleSidebar(false));
+
+            // 3. Thiết lập Navigation Links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (event) => {
+                    const pageId = event.currentTarget.getAttribute('data-page-id');
+                    loadContent(pageId);
+                });
+            });
+            
+            // 4. Tải trang mặc định (Tổng Quan)
+            loadContent('overview');
+        });
+        
+    </script>
+
+</body>
+</html>
